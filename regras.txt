@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Só entra quem tem o código secreto da família, que vai no link.
+    // Ninguém consegue listar os códigos.
+    match /familias/{codigo}/tasks/{id} {
+      allow read, delete: if codigo.size() == 20;
+      allow create, update: if codigo.size() == 20
+        && request.resource.data.keys().hasOnly(['title','time','note','days','done','start'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 80
+        && request.resource.data.time is string && request.resource.data.time.size() <= 5
+        && request.resource.data.note is string && request.resource.data.note.size() <= 140
+        && request.resource.data.days is list && request.resource.data.days.size() <= 7
+        && request.resource.data.done is string && request.resource.data.done.size() <= 10
+        && request.resource.data.start is string && request.resource.data.start.size() <= 10;
+    }
+    match /familias/{codigo}/state/moral {
+      allow read: if codigo.size() == 20;
+      allow create, update: if codigo.size() == 20
+        && request.resource.data.keys().hasOnly(['points','day'])
+        && request.resource.data.points is number
+        && request.resource.data.points >= 0 && request.resource.data.points <= 100
+        && request.resource.data.day is string && request.resource.data.day.size() == 10;
+    }
+  }
+}
