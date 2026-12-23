@@ -1,8 +1,9 @@
-// Cole aqui os dados que o Firebase mostra em "firebaseConfig".
-// Troque só o que está entre aspas.
+
 window.CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyBXCcfkuIZa_wy7D93J9hxbGDpTGq1UFm8",
+  authDomain: "missoes-casa-ddf57.firebaseapp.com",
+  projectId: "missoes-casa-ddf57",
+  storageBucket: "missoes-casa-ddf57.firebasestorage.app",
+  messagingSenderId: "69448652364",
+  appId: "1:69448652364:web:6efbbf2ec885a43fba06e9"
 };
